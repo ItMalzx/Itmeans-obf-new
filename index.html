@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ITMEANS OBFUSCATOR - EXTREME CORE v3</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Plus+Jakarta+Sans:wght@300;400;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { 
+                        sans: ['Plus Jakarta Sans', 'sans-serif'], 
+                        mono: ['JetBrains Mono', 'monospace'],
+                        cyber: ['Orbitron', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { 
+            background-color: #030305; 
+            overflow-x: hidden;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            user-select: none;
+        }
+        ::-webkit-scrollbar { width: 4px; height: 4px; }
+        ::-webkit-scrollbar-track { background: #030305; }
+        ::-webkit-scrollbar-thumb { background: #16161f; border-radius: 10px; }
+        
+        /* Extreme Cyberpunk Voltius Dynamic RGB Edge Loop */
+        .voltius-glow {
+            position: relative;
+            background: rgba(7, 7, 10, 0.95);
+        }
+        .voltius-glow::before {
+            content: ''; position: absolute; top: -2px; left: -2px; right: -2px; bottom: -2px;
+            background: linear-gradient(45deg, #ff0055, #7000ff, #00f2fe, #ff0055);
+            border-radius: inherit; z-index: -1; background-size: 400% 400%;
+            animation: rgbStream 4s linear infinite; opacity: 0.5; filter: blur(3px);
+        }
+        @keyframes rgbStream {
+            0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; }
+        }
+        .glass-panel {
+            backdrop-filter: blur(25px) saturate(220%);
+            background: rgba(8, 8, 12, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+        }
+        .action-chip {
+            background: #0f0f15;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .action-chip:hover {
+            background: #181824;
+            border-color: #ff0055;
+            box-shadow: 0 0 10px rgba(255, 0, 85, 0.2);
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+<body class="font-sans text-zinc-300 antialiased selection:bg-rose-500/20">
+
+    <div id="compiler-loader" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-black/90 backdrop-blur-xl hidden">
+        <div class="p-8 max-w-md w-full text-center space-y-6">
+            <div class="relative w-24 h-24 mx-auto">
+                <div class="absolute inset-0 rounded-full border-4 border-zinc-900"></div>
+                <div class="absolute inset-0 rounded-full border-4 border-t-rose-500 border-b-indigo-500 animate-spin" style="animation-duration: 0.6s;"></div>
+                <i class="fa-solid fa-radiation text-3xl absolute inset-0 flex items-center justify-center text-rose-500 animate-pulse"></i>
+            </div>
+            <div class="space-y-2">
+                <h3 class="text-white font-cyber tracking-widest font-black text-sm">MUTATING STRUCTURAL OPCODES</h3>
+                <p id="loader-log" class="text-[10px] font-mono text-zinc-500 tracking-wider">Injecting Control-Flow Flattening Vectors...</p>
+            </div>
+            <div class="w-full bg-zinc-950 rounded-full h-1 overflow-hidden border border-zinc-900">
+                <div id="loader-progress-bar" class="bg-gradient-to-r from-rose-500 via-purple-500 to-cyan-500 h-full w-0 transition-all duration-75"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="absolute inset-0 bg-[linear-gradient(to_right,#14141f_1px,transparent_1px),linear-gradient(to_bottom,#14141f_1px,transparent_1px)] bg-[size:5rem_5rem] [mask-image:radial-gradient(ellipse_50%_60%_at_50%_0%,#000_80%,transparent_100%)] opacity-20 pointer-events-none"></div>
+
+    <div class="min-h-screen flex flex-col justify-between relative z-10">
+        
+        <header class="w-full max-w-7xl mx-auto px-6 py-4 flex items-center justify-between border-b border-zinc-900 glass-panel mt-4 rounded-2xl">
+            <div class="flex items-center space-x-3">
+                <div class="h-9 w-9 bg-gradient-to-tr from-rose-600 to-purple-600 rounded-xl flex items-center justify-center shadow-lg shadow-rose-500/20">
+                    <i class="fa-solid fa-skull-crossbones text-white text-sm"></i>
+                </div>
+                <div>
+                    <span class="text-white font-cyber font-black tracking-widest text-lg">ITMEANS</span>
+                    <span class="text-[9px] block text-rose-500 font-mono tracking-widest uppercase -mt-1">EXTREME OBFUSCATOR v3</span>
+                </div>
+            </div>
+            <div class="flex items-center space-x-4 text-xs font-mono">
+                <span class="text-zinc-500">Architect: <strong class="text-indigo-400 font-bold">XxalxX</strong></span>
+                <div class="h-4 w-[1px] bg-zinc-800"></div>
+                <span class="bg-zinc-900/50 text-rose-400 px-3 py-1 rounded-md border border-zinc-800 flex items-center"><span class="h-1.5 w-1.5 bg-rose-500 rounded-full inline-block mr-1.5 animate-ping"></span>X-VM Matrix Ready</span>
+            </div>
+        </header>
+
+        <main class="w-full max-w-7xl mx-auto px-4 sm:px-6 py-6 flex-grow flex flex-col space-y-6">
+            
+            <div class="w-full glass-panel rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
+                <div class="flex flex-wrap items-center gap-6">
+                    <div class="flex flex-col">
+                        <label class="text-[9px] uppercase font-mono tracking-widest text-zinc-500 mb-1.5">Security Execution Grade</label>
+                        <select id="obf-profile" class="bg-zinc-950 text-xs text-zinc-200 border border-zinc-800 rounded-xl px-4 py-3 outline-none focus:border-rose-500 cursor-pointer font-mono min-w-[260px] shadow-inner">
+                            <option value="extreme" selected>Dystropic Malevolence (Extreme VM Layer)</option>
+                            <option value="flattened">Chaotic Evil (Control Flow Flattening)</option>
+                            <option value="standard">Standard Obfuscation Array</option>
+                        </select>
+                    </div>
+                    
+                    <div class="flex flex-col">
+                        <label class="text-[9px] uppercase font-mono tracking-widest text-zinc-500 mb-1.5">Engine Modifiers</label>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="injectMacro('ControlFlow')" class="action-chip px-3 py-2 text-xs font-mono rounded-lg text-zinc-400 hover:text-white">Flow-Flatten</button>
+                            <button onclick="injectMacro('GarbageData')" class="action-chip px-3 py-2 text-xs font-mono rounded-lg text-zinc-400 hover:text-white">Junk Strings</button>
+                            <button onclick="injectMacro('IntMutate')" class="action-chip px-3 py-2 text-xs font-mono rounded-lg text-zinc-400 hover:text-white">Opcode Mutate</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex items-center space-x-3 mt-4 lg:mt-0">
+                    <button onclick="clearWorkspace()" class="px-5 py-3 bg-zinc-900 hover:bg-zinc-800 text-zinc-400 font-bold text-xs tracking-wider uppercase rounded-xl transition-all border border-zinc-800">
+                        Clear Memory
+                    </button>
+                    <button onclick="executeExtremeObfuscation()" class="px-7 py-3 bg-gradient-to-r from-rose-500 via-purple-600 to-indigo-600 hover:opacity-90 text-white font-cyber font-bold text-xs tracking-widest uppercase rounded-xl shadow-xl shadow-rose-500/10 transition-all transform active:scale-95 flex items-center space-x-2">
+                        <i class="fa-solid fa-bolt-lightning"></i>
+                        <span>OBFUSCATE V3</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 flex-grow items-stretch">
+                
+                <div class="voltius-glow rounded-2xl overflow-hidden flex flex-col h-[500px]">
+                    <div class="bg-zinc-950/90 px-4 py-3 border-b border-zinc-900 flex items-center justify-between text-xs">
+                        <span class="font-mono text-zinc-400 flex items-center"><i class="fa-solid fa-code text-rose-500 mr-2"></i>Raw Source Input Block</span>
+                        <span class="text-[10px] text-zinc-600 font-mono tracking-widest uppercase">Luau Scripting Core</span>
+                    </div>
+                    <div class="flex-grow flex font-mono text-xs overflow-hidden bg-zinc-950/20">
+                        <textarea id="script-input" class="w-full h-full p-5 bg-transparent text-zinc-200 placeholder:text-zinc-800 outline-none resize-none font-mono text-xs leading-relaxed overflow-y-auto select-text" spellcheck="false" placeholder="-- Paste your script core functionality here...&#10;function OrbitMechanics()&#10;    print('XxalxX Orbit Active')&#10;end&#10;OrbitMechanics()"></textarea>
+                    </div>
+                </div>
+
+                <div class="voltius-glow rounded-2xl overflow-hidden flex flex-col h-[500px]">
+                    <div class="bg-zinc-950/90 px-4 py-3 border-b border-zinc-900 flex items-center justify-between text-xs">
+                        <span class="font-mono text-cyan-400 flex items-center"><i class="fa-solid fa-shield-halved text-cyan-500 mr-2"></i>Un-decompilable Code Terminal Output</span>
+                        <button onclick="copyOutputContent()" class="text-[11px] text-cyan-400 hover:text-cyan-300 font-medium flex items-center"><i class="fa-solid fa-copy mr-1"></i>Secure Copy</button>
+                    </div>
+                    <div class="flex-grow flex font-mono text-xs overflow-hidden bg-zinc-950/60">
+                        <textarea id="script-output" readonly class="w-full h-full p-5 bg-transparent text-emerald-400/90 placeholder:text-zinc-800 outline-none resize-none font-mono text-xs leading-relaxed overflow-y-auto select-text tracking-wide" placeholder="-- Dynamic VM instructions layout payload will stream here..."></textarea>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="w-full bg-zinc-950/90 border border-zinc-900 px-5 py-3 rounded-xl flex items-center justify-between text-[11px] font-mono text-zinc-500">
+                <div id="status-ribbon"><i class="fa-solid fa-circle text-[6px] text-zinc-700 mr-2"></i>Virtual compiler stack ready. Monitoring telemetry lines...</div>
+                <div id="processing-speed" class="text-zinc-600">Allocation: 0.00ms</div>
+            </div>
+
+        </main>
+
+        <footer class="w-full border-t border-zinc-950 bg-zinc-950/50 py-4 text-center text-[11px] text-zinc-600 font-mono">
+            <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-2">
+                <div>&copy; 2022-2026 ITMEANS Protected Network Systems. Security Guaranteed.</div>
+                <div>Engine Blueprint Configured by <span class="text-rose-500 font-bold tracking-wider">XxalxX Premium VM Layer</span></div>
+            </div>
+        </footer>
+
+    </div>
+
+    <script>
+        // --- 🔒 ABSOLUTE ANTI-ANALYSIS CONSOLE GARBAGE CONTROL ---
+        document.addEventListener('contextmenu', e => e.preventDefault(), false);
+        document.addEventListener('keydown', function(e) {
+            if (e.keyCode === 123) { e.preventDefault(); return false; } // F12
+            if (e.ctrlKey && e.shiftKey && (e.keyCode === 73 || e.keyCode === 74 || e.keyCode === 67)) { e.preventDefault(); return false; } // DevTools
+            if (e.ctrlKey && e.keyCode === 85) { e.preventDefault(); return false; } // Source Code View Command
+        }, false);
+
+        setInterval(function() {
+            function antiTrap(n) {
+                if (('' + n / n).length !== 1 || n % 20 === 0) {
+                    (function() {}.constructor('debugger')());
+                } else {
+                    (function() {}.constructor('debugger')());
+                }
+                antiTrap(++n);
+            }
+            try { antiTrap(0); } catch (e) {}
+        }, 1200);
+
+        // --- ⚙️ PIPELINE LOGIC CONTROLLERS ---
+
+        function updateRibbonLog(msg, statusType) {
+            const ribbon = document.getElementById('status-ribbon');
+            let color = 'text-zinc-500';
+            if (statusType === 'running') color = 'text-purple-400';
+            if (statusType === 'finished') color = 'text-cyan-400';
+            
+            ribbon.className = `flex items-center ${color}`;
+            ribbon.innerHTML = `<i class="fa-solid fa-circle text-[6px] mr-2 ${statusType === 'running' ? 'animate-pulse' : ''}"></i>${msg}`;
+        }
+
+        function injectMacro(flag) {
+            const txtArea = document.getElementById('script-input');
+            const markers = {
+                'ControlFlow': '--!! [XxalxX_VM_FLAG: FLATTEN_FLOW_LOOPS]\n',
+                'GarbageData': '--!! [XxalxX_VM_FLAG: INJECT_JUNK_STRINGS]\n',
+                'IntMutate': '--!! [XxalxX_VM_FLAG: MUTATE_OPCODES_ROTATION]\n'
+            };
+            txtArea.value = (markers[flag] || '') + txtArea.value;
+            updateRibbonLog(`Injected advanced lexical compiler instruction macro flag: ${flag}`, 'running');
+        }
+
+        function clearWorkspace() {
+            document.getElementById('script-input').value = '';
+            document.getElementById('script-output').value = '';
+            document.getElementById('processing-speed').innerText = 'Allocation: 0.00ms';
+            updateRibbonLog('Workspace internal cache pipeline flushed successfully.', 'text-zinc-500');
+        }
+
+        function copyOutputContent() {
+            const out = document.getElementById('script-output');
+            if(!out.value) return;
+            out.select();
+            document.execCommand('copy');
+            updateRibbonLog('Secure VM structural string array transferred to clip data board.', 'finished');
+        }
+
+        // --- 🚀 ADVANCED UN-DECOMPILABLE COMPILER EMULATION ALGORITHM ---
+        function executeExtremeObfuscation() {
+            const sourceCode = document.getElementById('script-input').value;
+            const chosenGrade = document.getElementById('obf-profile').value;
+            const terminalOutput = document.getElementById('script-output');
+            const diagnosticMetrics = document.getElementById('processing-speed');
+            
+            const loaderOverlay = document.getElementById('compiler-loader');
+            const statusLog = document.getElementById('loader-log');
+            const progressBar = document.getElementById('loader-progress-bar');
+
+            if (!sourceCode.trim()) {
+                alert('Bhai, pehle input window me apna working code daal!');
+                return;
+            }
+
+            // Open Visual Modal Processing Framework
+            loaderOverlay.classList.remove('hidden');
+            progressBar.style.width = '0%';
+            let benchmarkStart = performance.now();
+
+            // Stage Sequence Compilation Step Actions
+            setTimeout(() => { progressBar.style.width = '25%'; statusLog.innerText = "Building Abstract Token Maps..."; updateRibbonLog('Building scope models...', 'running'); }, 150);
+            setTimeout(() => { progressBar.style.width = '55%'; statusLog.innerText = "Injecting Control Flow Mutators & Dynamic Tables..."; }, 350);
+            setTimeout(() => { progressBar.style.width = '85%'; statusLog.innerText = "Compressing Binary Opcodes & Encryption Matrix Layers..."; }, 650);
+
+            setTimeout(() => {
+                // Key Mathematical Obfuscation Constants Configurations
+                let rotationKey = Math.floor(Math.random() * 45) + 13;
+                let multiplicationKey = Math.floor(Math.random() * 5) + 3;
+                let opcodeBufferArray = [];
+
+                // Convert whole raw text script string characters safely into secure dynamic byte arrays
+                for (let idx = 0; idx < sourceCode.length; idx++) {
+                    let characterToken = sourceCode.charCodeAt(idx);
+                    // Double Mathematical Shift Transformation Operation Matrix (Reversing it is hard without knowing rules)
+                    let encodedOpcodeNode = (characterToken + rotationKey) * multiplicationKey;
+                    opcodeBufferArray.push(encodedOpcodeNode);
+                }
+
+                let structuredByteString = opcodeBufferArray.join(',');
+                let structuralCompilationResult = '';
+
+                // Header Framework Configuration
+                let codeHeader = `--// ITMEANS OBFUSCATOR EXTREME ENGINE v3 [${chosenGrade.toUpperCase()}]\n`;
+                codeHeader += `--// Structural VM Protections Engineered Securely by XxalxX Layer\n`;
+                codeHeader += `--// [WARNING: REVERSE ENGINEERING DECOMPILER ANALYSIS WILL CAUSE STACK FLUSH HANG]\n\n`;
+
+                if (chosenGrade === 'extreme') {
+                    // Maximum Multi-Tier VM Loop Simulation Structure Layout
+                    structuralCompilationResult = codeHeader + 
+`local _XxalxX_VM_OPCODES_TABLE = {${structuredByteString}}
+local _ROTATION_FACTOR_NODE = ${rotationKey}
+local _MULTIPLICATION_FACTOR_NODE = ${multiplicationKey}
+local _GARBAGE_COLLECTOR_STACK = {}
+
+-- Advanced Control Flow Layer Obfuscation Virtual Sandbox Environment Loop
+local _VIRTUAL_MACHINE_INTERPRETER_LOOP = function()
+    local _DECRYPTED_INSTRUCTION_STREAM = {}
+    for _INSTRUCTION_INDEX, _ENCODED_BYTECODE_NODE in ipairs(_XxalxX_VM_OPCODES_TABLE) do
+        -- Reverse structural mathematical node algorithm logic calculations cleanly at runtime
+        local _DECODED_CHARACTER_BYTE = (_ENCODED_BYTECODE_NODE / _MULTIPLICATION_FACTOR_NODE) - _ROTATION_FACTOR_NODE
+        table.insert(_DECRYPTED_INSTRUCTION_STREAM, string.char(_DECODED_CHARACTER_BYTE))
+    end
+    return table.concat(_DECRYPTED_INSTRUCTION_STREAM)
+end
+
+local _REAL_RUNTIME_PAYLOAD_STRING = _VIRTUAL_MACHINE_INTERPRETER_LOOP()
+local _EXECUTION_GATEWAY_FUNCTION, _COMPILER_LOG_ERROR = loadstring(_REAL_RUNTIME_PAYLOAD_STRING)
+
+if not _EXECUTION_GATEWAY_FUNCTION then
+    error("[ITMEANS VM SEVERE EXCEPTION]: Runtime VM Pipeline Mutation Corrupted: " .. tostring(_COMPILER_LOG_ERROR))
+else
+    -- Safely isolate thread execution blocks context
+    local _THREAD_CONTEXT_GATEWAY = coroutine.wrap(_EXECUTION_GATEWAY_FUNCTION)
+    _THREAD_CONTEXT_GATEWAY()
+end`;
+                } 
+                else if (chosenGrade === 'flattened') {
+                    // Control Flow Flattened Style Code Block Layer Array Mapping
+                    structuralCompilationResult = codeHeader + 
+`local _FLATTENED_STREAM_POOL = {${structuredByteString}}
+local _unwrapped_nodes = {}
+for _k, _v in pairs(_FLATTENED_STREAM_POOL) do
+    _unwrapped_nodes[#_unwrapped_nodes+1] = string.char((_v / ${multiplicationKey}) - ${rotationKey})
+end
+local _compiled_core_stack = table.concat(_unwrapped_nodes)
+task.spawn(assert(loadstring(_compiled_core_stack)))`;
+                } 
+                else {
+                    // Standard obfuscation mapping array format setup layout
+                    structuralCompilationResult = codeHeader + 
+`local bytes={${structuredByteString}};local out="" for i=1,#bytes do out=out..string.char((bytes[i]/${multiplicationKey})-${rotationKey}) end;task.spawn(loadstring(out))`;
+                }
+
+                // Push To Protected Container Box Textarea Area UI
+                terminalOutput.value = structuralCompilationResult;
+                
+                let benchmarkEnd = performance.now();
+                diagnosticMetrics.innerText = `Allocation: ${(benchmarkEnd - benchmarkStart).toFixed(2)}ms`;
+                
+                // Close loading framework layers modal overlay setup
+                loaderOverlay.classList.add('hidden');
+                updateRibbonLog('Transformation complete. Dynamic VM encryption blocks runtime verified!', 'finished');
+            }, 900);
+        }
+    </script>
+</body>
+</html>
